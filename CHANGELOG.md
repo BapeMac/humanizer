@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- §8 and §21 no longer strip standard Chinese and Japanese punctuation: the double dash (——) is judged by rate, and curly quotes (“”) stay.
+- §22 now covers "As an AI language model" refusals, chatbot tool markup (`oaicite`, `turn0search0`, `utm_source=chatgpt.com`), and unfilled placeholders, which Wikipedia's guide lists.
 - Tightened `SKILL.md` and `README.md` for clarity, concision, and readability. Reworded four "After" examples (§6, §13, §15, §25) so they read naturally and avoid stock academic phrasing.
 - Added "the part" as a stand-in to §4: "the hard part is X" stages X, and "the part that doesn't" or "the part worth sharing" points at something the text never names (#338).
 - `scripts/validate-package.py` now fails when a pattern number appears twice in `SKILL.md` or in the README tables. Before, the second one replaced the first and the check passed (#340).
