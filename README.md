@@ -107,6 +107,21 @@ Now humanize this text:
 
 Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate quirks, including dashes if you use them.
 
+### Blog posts and SEO pages
+
+For a blog post, buying guide, or product article, Humanizer also reads [`references/blog.md`](references/blog.md). It cuts generic openers ("In today's fast-paced world"), restating conclusions, FAQ padding, product hype, and keyword stuffing, and it keeps what the page needs to rank: the keyword in the title, first paragraph, and a heading, internal links, steps and tables, and one specific call to action. It never invents reviews, statistics, or test results; when a post needs first-hand detail it does not have, it asks you for it.
+
+```
+/humanizer
+
+This is a blog post for our store. Target keyword: "down jacket care".
+[paste the draft]
+```
+
+### Chinese text
+
+For Chinese text, Humanizer reads [`references/zh.md`](references/zh.md), which lists Chinese stock phrases such as 不仅仅是……更是……, 在当今快速发展的时代, 赋能, and 综上所述. It keeps standard Chinese punctuation: the double dash (——) and curly quotes (“”) are not treated as AI tells.
+
 ## How it works
 
 A language model writes whatever is most likely to come next, so by default it makes the choice that fits the widest range of readers and subjects. A person chooses for one reader and one subject. Every tell Humanizer looks for is a form of that default choice: a sentence that signals importance instead of adding a fact, rhythm or formatting applied by rule, an ordinary fact dressed as a pivotal one, text left over from the chat, or a reply that re-explains what the reader already knows.

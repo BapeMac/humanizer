@@ -148,7 +148,12 @@ if missing_patterns:
 
 # Every word of SKILL.md is read on each use, so the budget is in words.
 skill_words = len(SKILL.split())
-if skill_words > 5500:
-    raise SystemExit(f"Keep SKILL.md at 5,500 words or fewer; it has {skill_words}")
+if skill_words > 5600:
+    raise SystemExit(f"Keep SKILL.md at 5,600 words or fewer; it has {skill_words}")
+
+# Genre and language files are read only when SKILL.md points to them.
+for reference in ("references/blog.md", "references/zh.md"):
+    if reference not in SKILL or not (ROOT / reference).is_file():
+        raise SystemExit(f"Keep {reference} and its pointer in SKILL.md")
 
 print(f"Humanizer package v{skill_version} is valid")

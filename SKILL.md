@@ -46,6 +46,10 @@ Without a sample, match the kind of text. Blog posts, essays, and personal writi
 
 Informal text (chat messages, comments, rants, angry reviews) is often human already. Lowercase, abbreviations like "lmk", fragments, and emphatic stops ("Worst. Service. Ever.") are its register, so leave them. A lone tell is not enough here, except §22 chatbot residue; two unrelated tells make the whole text a rewrite target. Keep the writer's anger at full strength: "disgusting" stays "disgusting" and "tried restarting it" stays "tried restarting it". With no tell, return the text unchanged.
 
+### Genre and language
+
+Before marking tells, read `references/blog.md` if the text is a blog post, buying guide, product article, or SEO page, and read `references/zh.md` if the text is in Chinese. Those files add tells for that genre or language and say what to keep.
+
 ### What to return
 
 **Pasted text (default).** Return the first rewrite, a short list of tells that survived it, and the final rewrite.
@@ -200,7 +204,7 @@ Shapes and punctuation applied everywhere, whether or not the meaning asks for t
 
 ### 8. Dashes as the universal connector
 
-**Rule:** The final rewrite must not contain em dashes (—) or en dashes (–) unless the writer's sample uses them; then match the sample's rate. Replace each dash with a period, comma, colon, or parentheses, or rewrite the sentence. This includes spaced dashes and double hyphens (` -- `) used as dashes. Leave dashes and hyphens inside code blocks, inline code, commands, paths, and URLs alone.
+**Rule:** The final rewrite must not contain em dashes (—) or en dashes (–) unless the writer's sample uses them; then match the sample's rate. Replace each dash with a period, comma, colon, or parentheses, or rewrite the sentence. This includes spaced dashes and double hyphens (` -- `) used as dashes. Leave dashes and hyphens inside code blocks, inline code, commands, paths, and URLs alone. In Chinese and Japanese, the double dash (——) is standard punctuation, so judge it by rate, not presence.
 
 **Problem:** A dash lets the writer skip choosing how two clauses relate, so a model reaches for it everywhere. Many editors and journalists also use dashes, so one dash is *weak alone*; a text full of them is not.
 
@@ -391,7 +395,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 
 ### 21. Curly quotation marks
 
-**Problem:** Curly quotes (“...”) appear where the writer or target format uses straight quotes ("..."). Most editors auto-curl, so this is *weak alone*.
+**Problem:** Curly quotes (“...”) appear where the writer or target format uses straight quotes ("..."). Most editors auto-curl, so this is *weak alone*. Chinese and Japanese use curly quotes (“”) as standard; leave them.
 
 **Before:**
 > He said “the project is on track” but others disagreed.
@@ -405,9 +409,9 @@ Remove these outright.
 
 ### 22. Chatbot residue
 
-**Watch for:** I hope this helps, Of course!, Certainly!, Great question!, You're absolutely right, Would you like..., Want me to...?, Should I continue?, let me know, here is a...
+**Watch for:** I hope this helps, Of course!, Certainly!, Great question!, You're absolutely right, Would you like..., Want me to...?, Should I continue?, let me know, here is a..., As an AI language model; tool markup such as `oaicite`, `contentReference`, `turn0search0`, or `utm_source=chatgpt.com`; unfilled placeholders such as [Your Name] or 2025-XX-XX
 
-**Problem:** A chatbot's greeting, praise, offer, or closing remains in text that should stand on its own. It is the clearest tell in this list and the easiest to miss when it wraps real content. Remove the wrapper and keep the content.
+**Problem:** A chatbot's greeting, praise, offer, refusal, closing, or tool markup remains in text that should stand on its own. It is the clearest tell in this list and the easiest to miss when it wraps real content. Remove the wrapper and markup and keep the content. Ask the user to fill a placeholder rather than guessing.
 
 **Before:**
 > Great question! Here is an overview of the French Revolution. It began in 1789 when a financial crisis and food shortages led to widespread unrest. I hope this helps! Let me know if you'd like me to expand on any section.
